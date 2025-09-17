@@ -1,26 +1,4 @@
-# Jekyll Boilerplate
-
-A clean boilerplate to kickstart client-side sites using **Jekyll**, **Vite**, **Stimulus.js**, and **Tailwind CSS**.  
-Ideal for blogs, documentation sites, personal landing pages or portfolio.
-
-I built this template to make Jekyll competitive with Astro.
-
-Jekyll using version `4.4.1`
-
-- [Jekyll](https://jekyllrb.com/)
-- [Vite](https://vite.dev/)
-- [Stimulus.js](https://stimulus.hotwired.dev/)
-- [Tailwind CSS](https://tailwindcss.com/)
-
-## Information
-
-main javascript configuration `app/javascript/application.js`
-
-Stimulus controllers are located in `app/javascript/controllers/**`
-
-Tailwind input `app/assets/stylesheets/tailwind.css`
-
-Tailwind build output `app/assets/stylesheets/application.css`
+# Portffolio
 
 ## Prerequisites
 
@@ -89,19 +67,3 @@ file build in `app/build/application.js`
 ```bash
 rake p
 ```
-
-## Gists
-
-Automation Generate new Project jekyll use this template
-
-https://gist.github.com/whdzera/aefad9ae560df32adfb7848e0bad28f2
-
-## License
-
-MIT License
-
-#### Credits
-
-Created by `whdzera`
-
-Feel free to fork, improve, or contribute via pull requests!

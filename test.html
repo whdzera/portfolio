@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Alex Johnson - Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/stimulus/3.2.2/stimulus.umd.js"></script>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <style></style>
+  </head>
+  <body
+    class="bg-gray-900 text-white overflow-x-hidden"
+    data-controller="portfolio"
+  >
+    <!-- Custom Cursor -->
+    <div class="custom-cursor" data-portfolio-target="cursor"></div>
+
+    <!-- Navigation -->
+    <nav
+      class="fixed top-0 w-full z-50 glass-effect"
+      data-portfolio-target="navbar"
+    >
+      <div class="container mx-auto px-6 py-4">
+        <div class="flex justify-between items-center">
+          <div class="text-2xl font-bold gradient-text">AJ</div>
+          <div class="hidden md:flex space-x-8">
+            <a
+              href="#home"
+              class="hover:text-blue-400 transition-colors duration-300"
+              data-action="click->portfolio#smoothScroll"
+              >Home</a
+            >
+            <a
+              href="#about"
+              class="hover:text-blue-400 transition-colors duration-300"
+              data-action="click->portfolio#smoothScroll"
+              >About</a
+            >
+            <a
+              href="#projects"
+              class="hover:text-blue-400 transition-colors duration-300"
+              data-action="click->portfolio#smoothScroll"
+              >Projects</a
+            >
+            <a
+              href="#skills"
+              class="hover:text-blue-400 transition-colors duration-300"
+              data-action="click->portfolio#smoothScroll"
+              >Skills</a
+            >
+            <a
+              href="#contact"
+              class="hover:text-blue-400 transition-colors duration-300"
+              data-action="click->portfolio#smoothScroll"
+              >Contact</a
+            >
+          </div>
+          <div class="md:hidden">
+            <button
+              class="text-white"
+              data-action="click->portfolio#toggleMenu"
+              data-portfolio-target="menuBtn"
+            >
+              <i class="fas fa-bars"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div
+        class="md:hidden hidden glass-effect"
+        data-portfolio-target="mobileMenu"
+      >
+        <div class="px-6 py-4 space-y-4">
+          <a
+            href="#home"
+            class="block hover:text-blue-400 transition-colors duration-300"
+            data-action="click->portfolio#smoothScroll"
+            >Home</a
+          >
+          <a
+            href="#about"
+            class="block hover:text-blue-400 transition-colors duration-300"
+            data-action="click->portfolio#smoothScroll"
+            >About</a
+          >
+          <a
+            href="#projects"
+            class="block hover:text-blue-400 transition-colors duration-300"
+            data-action="click->portfolio#smoothScroll"
+            >Projects</a
+          >
+          <a
+            href="#skills"
+            class="block hover:text-blue-400 transition-colors duration-300"
+            data-action="click->portfolio#smoothScroll"
+            >Skills</a
+          >
+          <a
+            href="#contact"
+            class="block hover:text-blue-400 transition-colors duration-300"
+            data-action="click->portfolio#smoothScroll"
+            >Contact</a
+          >
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section
+      id="home"
+      class="min-h-screen flex items-center justify-center relative overflow-hidden"
+    >
+      <div class="absolute inset-0 z-0">
+        <div
+          class="absolute top-20 left-20 w-72 h-72 bg-blue-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 floating"
+        ></div>
+        <div
+          class="absolute top-40 right-20 w-96 h-96 bg-purple-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 floating"
+          style="animation-delay: -1s"
+        ></div>
+        <div
+          class="absolute bottom-20 left-1/2 w-80 h-80 bg-pink-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 floating"
+          style="animation-delay: -2s"
+        ></div>
+      </div>
+
+      <div
+        class="text-center z-10 parallax"
+        data-portfolio-target="heroContent"
+      >
+        <h1 class="text-5xl md:text-7xl font-bold mb-6">
+          <span class="gradient-text">Alex Johnson</span>
+        </h1>
+        <p class="text-xl md:text-2xl text-gray-300 mb-8">
+          Full Stack Developer & UI/UX Designer
+        </p>
+        <div class="space-x-4">
+          <button
+            class="px-8 py-3 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full hover:shadow-2xl transition-all duration-300 transform hover:scale-105"
+            data-action="click->portfolio#scrollToProjects"
+          >
+            View My Work
+          </button>
+          <button
+            class="px-8 py-3 border border-white rounded-full hover:bg-white hover:text-gray-900 transition-all duration-300"
+          >
+            Download CV
+          </button>
+        </div>
+      </div>
+
+      <!-- Scroll Indicator -->
+      <div
+        class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce"
+      >
+        <i class="fas fa-chevron-down text-2xl"></i>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 px-6">
+      <div class="container mx-auto max-w-6xl">
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+          <div class="parallax" data-portfolio-target="aboutContent">
+            <h2 class="text-4xl font-bold mb-6 gradient-text">About Me</h2>
+            <p class="text-gray-300 mb-6 leading-relaxed">
+              I'm a passionate full-stack developer with over 5 years of
+              experience creating digital experiences that combine beautiful
+              design with powerful functionality. I specialize in React,
+              Node.js, and modern web technologies.
+            </p>
+            <p class="text-gray-300 mb-8 leading-relaxed">
+              When I'm not coding, you can find me exploring new technologies,
+              contributing to open source projects, or enjoying a good cup of
+              coffee while reading about the latest developments in tech.
+            </p>
+            <div class="flex space-x-4">
+              <a
+                href="#"
+                class="text-2xl hover:text-blue-400 transition-colors duration-300"
+                ><i class="fab fa-github"></i
+              ></a>
+              <a
+                href="#"
+                class="text-2xl hover:text-blue-400 transition-colors duration-300"
+                ><i class="fab fa-linkedin"></i
+              ></a>
+              <a
+                href="#"
+                class="text-2xl hover:text-blue-400 transition-colors duration-300"
+                ><i class="fab fa-twitter"></i
+              ></a>
+              <a
+                href="#"
+                class="text-2xl hover:text-blue-400 transition-colors duration-300"
+                ><i class="fab fa-dribbble"></i
+              ></a>
+            </div>
+          </div>
+          <div class="parallax" data-portfolio-target="aboutImage">
+            <div class="relative">
+              <div
+                class="w-80 h-80 mx-auto bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center"
+              >
+                <i class="fas fa-user text-6xl text-white"></i>
+              </div>
+              <div
+                class="absolute -top-4 -right-4 w-24 h-24 bg-yellow-400 rounded-full flex items-center justify-center"
+              >
+                <i class="fas fa-star text-2xl text-gray-900"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 px-6 bg-gray-800">
+      <div class="container mx-auto max-w-6xl">
+        <h2 class="text-4xl font-bold text-center mb-16 gradient-text">
+          Featured Projects
+        </h2>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div
+            class="project-card glass-effect rounded-xl p-6 hover:shadow-2xl"
+            data-portfolio-target="projectCard"
+          >
+            <div
+              class="w-full h-48 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg mb-6 flex items-center justify-center"
+            >
+              <i class="fas fa-shopping-cart text-4xl text-white"></i>
+            </div>
+            <h3 class="text-xl font-semibold mb-3">E-Commerce Platform</h3>
+            <p class="text-gray-300 mb-4">
+              A full-stack e-commerce solution built with React, Node.js, and
+              MongoDB.
+            </p>
+            <div class="flex space-x-2 mb-4">
+              <span class="px-3 py-1 bg-blue-600 rounded-full text-sm"
+                >React</span
+              >
+              <span class="px-3 py-1 bg-green-600 rounded-full text-sm"
+                >Node.js</span
+              >
+              <span class="px-3 py-1 bg-yellow-600 rounded-full text-sm"
+                >MongoDB</span
+              >
+            </div>
+            <div class="flex space-x-4">
+              <a
+                href="#"
+                class="text-blue-400 hover:text-blue-300 transition-colors duration-300"
+              >
+                <i class="fas fa-external-link-alt mr-2"></i>Live Demo
+              </a>
+              <a
+                href="#"
+                class="text-blue-400 hover:text-blue-300 transition-colors duration-300"
+              >
+                <i class="fab fa-github mr-2"></i>Code
+              </a>
+            </div>
+          </div>
+
+          <div
+            class="project-card glass-effect rounded-xl p-6 hover:shadow-2xl"
+            data-portfolio-target="projectCard"
+          >
+            <div
+              class="w-full h-48 bg-gradient-to-br from-green-500 to-blue-600 rounded-lg mb-6 flex items-center justify-center"
+            >
+              <i class="fas fa-chart-line text-4xl text-white"></i>
+            </div>
+            <h3 class="text-xl font-semibold mb-3">Analytics Dashboard</h3>
+            <p class="text-gray-300 mb-4">
+              Real-time analytics dashboard with interactive charts and data
+              visualization.
+            </p>
+            <div class="flex space-x-2 mb-4">
+              <span class="px-3 py-1 bg-blue-600 rounded-full text-sm"
+                >Vue.js</span
+              >
+              <span class="px-3 py-1 bg-red-600 rounded-full text-sm"
+                >Laravel</span
+              >
+              <span class="px-3 py-1 bg-purple-600 rounded-full text-sm"
+                >MySQL</span
+              >
+            </div>
+            <div class="flex space-x-4">
+              <a
+                href="#"
+                class="text-blue-400 hover:text-blue-300 transition-colors duration-300"
+              >
+                <i class="fas fa-external-link-alt mr-2"></i>Live Demo
+              </a>
+              <a
+                href="#"
+                class="text-blue-400 hover:text-blue-300 transition-colors duration-300"
+              >
+                <i class="fab fa-github mr-2"></i>Code
+              </a>
+            </div>
+          </div>
+
+          <div
+            class="project-card glass-effect rounded-xl p-6 hover:shadow-2xl"
+            data-portfolio-target="projectCard"
+          >
+            <div
+              class="w-full h-48 bg-gradient-to-br from-purple-500 to-pink-600 rounded-lg mb-6 flex items-center justify-center"
+            >
+              <i class="fas fa-mobile-alt text-4xl text-white"></i>
+            </div>
+            <h3 class="text-xl font-semibold mb-3">Mobile App UI Kit</h3>
+            <p class="text-gray-300 mb-4">
+              Modern mobile app UI kit with 50+ screens and components.
+            </p>
+            <div class="flex space-x-2 mb-4">
+              <span class="px-3 py-1 bg-blue-600 rounded-full text-sm"
+                >React Native</span
+              >
+              <span class="px-3 py-1 bg-pink-600 rounded-full text-sm"
+                >Figma</span
+              >
+              <span class="px-3 py-1 bg-indigo-600 rounded-full text-sm"
+                >Expo</span
+              >
+            </div>
+            <div class="flex space-x-4">
+              <a
+                href="#"
+                class="text-blue-400 hover:text-blue-300 transition-colors duration-300"
+              >
+                <i class="fas fa-external-link-alt mr-2"></i>Live Demo
+              </a>
+              <a
+                href="#"
+                class="text-blue-400 hover:text-blue-300 transition-colors duration-300"
+              >
+                <i class="fab fa-github mr-2"></i>Code
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 px-6">
+      <div class="container mx-auto max-w-4xl">
+        <h2 class="text-4xl font-bold text-center mb-16 gradient-text">
+          Skills & Technologies
+        </h2>
+        <div class="grid md:grid-cols-2 gap-8">
+          <div class="space-y-6" data-portfolio-target="skillsLeft">
+            <div>
+              <div class="flex justify-between mb-2">
+                <span class="font-semibold">JavaScript / TypeScript</span>
+                <span>95%</span>
+              </div>
+              <div class="skill-bar h-3 bg-gray-700 rounded-full">
+                <div class="skill-progress rounded-full" data-width="95"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between mb-2">
+                <span class="font-semibold">React / Next.js</span>
+                <span>90%</span>
+              </div>
+              <div class="skill-bar h-3 bg-gray-700 rounded-full">
+                <div class="skill-progress rounded-full" data-width="90"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between mb-2">
+                <span class="font-semibold">Node.js / Express</span>
+                <span>88%</span>
+              </div>
+              <div class="skill-bar h-3 bg-gray-700 rounded-full">
+                <div class="skill-progress rounded-full" data-width="88"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between mb-2">
+                <span class="font-semibold">Python / Django</span>
+                <span>80%</span>
+              </div>
+              <div class="skill-bar h-3 bg-gray-700 rounded-full">
+                <div class="skill-progress rounded-full" data-width="80"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-6" data-portfolio-target="skillsRight">
+            <div>
+              <div class="flex justify-between mb-2">
+                <span class="font-semibold">UI/UX Design</span>
+                <span>85%</span>
+              </div>
+              <div class="skill-bar h-3 bg-gray-700 rounded-full">
+                <div class="skill-progress rounded-full" data-width="85"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between mb-2">
+                <span class="font-semibold">MongoDB / PostgreSQL</span>
+                <span>82%</span>
+              </div>
+              <div class="skill-bar h-3 bg-gray-700 rounded-full">
+                <div class="skill-progress rounded-full" data-width="82"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between mb-2">
+                <span class="font-semibold">AWS / Docker</span>
+                <span>75%</span>
+              </div>
+              <div class="skill-bar h-3 bg-gray-700 rounded-full">
+                <div class="skill-progress rounded-full" data-width="75"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between mb-2">
+                <span class="font-semibold">Mobile Development</span>
+                <span>78%</span>
+              </div>
+              <div class="skill-bar h-3 bg-gray-700 rounded-full">
+                <div class="skill-progress rounded-full" data-width="78"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 px-6 bg-gray-800">
+      <div class="container mx-auto max-w-4xl text-center">
+        <h2 class="text-4xl font-bold mb-8 gradient-text">
+          Let's Work Together
+        </h2>
+        <p class="text-xl text-gray-300 mb-12">
+          Have a project in mind? I'd love to hear about it. Let's chat and
+          create something amazing together.
+        </p>
+
+        <div class="grid md:grid-cols-3 gap-8 mb-12">
+          <div class="glass-effect rounded-xl p-6">
+            <i class="fas fa-envelope text-3xl text-blue-400 mb-4"></i>
+            <h3 class="text-xl font-semibold mb-2">Email</h3>
+            <p class="text-gray-300">alex@example.com</p>
+          </div>
+
+          <div class="glass-effect rounded-xl p-6">
+            <i class="fas fa-phone text-3xl text-blue-400 mb-4"></i>
+            <h3 class="text-xl font-semibold mb-2">Phone</h3>
+            <p class="text-gray-300">+1 (555) 123-4567</p>
+          </div>
+
+          <div class="glass-effect rounded-xl p-6">
+            <i class="fas fa-map-marker-alt text-3xl text-blue-400 mb-4"></i>
+            <h3 class="text-xl font-semibold mb-2">Location</h3>
+            <p class="text-gray-300">San Francisco, CA</p>
+          </div>
+        </div>
+
+        <div class="space-x-4">
+          <button
+            class="px-8 py-3 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full hover:shadow-2xl transition-all duration-300 transform hover:scale-105"
+          >
+            Get In Touch
+          </button>
+          <button
+            class="px-8 py-3 border border-white rounded-full hover:bg-white hover:text-gray-900 transition-all duration-300"
+          >
+            View Resume
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 px-6 border-t border-gray-700">
+      <div class="container mx-auto text-center">
+        <p class="text-gray-400">
+          &copy; 2024 Alex Johnson. All rights reserved.
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      // Stimulus Controller
+      const application = window.Stimulus.Application.start();
+
+      application.register(
+        "portfolio",
+        class extends window.Stimulus.Controller {
+          static targets = [
+            "cursor",
+            "navbar",
+            "mobileMenu",
+            "menuBtn",
+            "heroContent",
+            "aboutContent",
+            "aboutImage",
+            "projectCard",
+            "skillsLeft",
+            "skillsRight",
+          ];
+
+          connect() {
+            this.setupGSAP();
+            this.setupScrollTriggers();
+            this.setupCursor();
+            this.animateSkillBars();
+          }
+
+          setupGSAP() {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Hero animation
+            gsap.from(this.heroContentTarget.children, {
+              duration: 1,
+              y: 100,
+              opacity: 0,
+              stagger: 0.2,
+              ease: "power3.out",
+            });
+          }
+
+          setupScrollTriggers() {
+            // Navbar background on scroll
+            ScrollTrigger.create({
+              trigger: "body",
+              start: "100px top",
+              onUpdate: (self) => {
+                if (self.direction === 1) {
+                  gsap.to(this.navbarTarget, {
+                    backgroundColor: "rgba(17, 24, 39, 0.9)",
+                    duration: 0.3,
+                  });
+                } else {
+                  gsap.to(this.navbarTarget, {
+                    backgroundColor: "transparent",
+                    duration: 0.3,
+                  });
+                }
+              },
+            });
+
+            // About section animations
+            gsap.from(this.aboutContentTarget, {
+              scrollTrigger: {
+                trigger: this.aboutContentTarget,
+                start: "top 80%",
+              },
+              x: -100,
+              opacity: 0,
+              duration: 1,
+            });
+
+            gsap.from(this.aboutImageTarget, {
+              scrollTrigger: {
+                trigger: this.aboutImageTarget,
+                start: "top 80%",
+              },
+              x: 100,
+              opacity: 0,
+              duration: 1,
+            });
+
+            // Project cards animation
+            this.projectCardTargets.forEach((card, index) => {
+              gsap.from(card, {
+                scrollTrigger: {
+                  trigger: card,
+                  start: "top 80%",
+                },
+                y: 100,
+                opacity: 0,
+                duration: 0.8,
+                delay: index * 0.2,
+              });
+            });
+
+            // Skills animation
+            gsap.from(this.skillsLeftTarget, {
+              scrollTrigger: {
+                trigger: this.skillsLeftTarget,
+                start: "top 80%",
+              },
+              x: -100,
+              opacity: 0,
+              duration: 1,
+            });
+
+            gsap.from(this.skillsRightTarget, {
+              scrollTrigger: {
+                trigger: this.skillsRightTarget,
+                start: "top 80%",
+              },
+              x: 100,
+              opacity: 0,
+              duration: 1,
+            });
+
+            // Parallax effects
+            gsap.utils.toArray(".parallax").forEach((element) => {
+              gsap.to(element, {
+                yPercent: -50,
+                ease: "none",
+                scrollTrigger: {
+                  trigger: element,
+                  start: "top bottom",
+                  end: "bottom top",
+                  scrub: true,
+                },
+              });
+            });
+          }
+
+          setupCursor() {
+            if (this.hasCursorTarget) {
+              document.addEventListener("mousemove", (e) => {
+                gsap.to(this.cursorTarget, {
+                  x: e.clientX - 10,
+                  y: e.clientY - 10,
+                  duration: 0.1,
+                });
+              });
+
+              // Hide cursor on mobile
+              if (window.innerWidth <= 768) {
+                this.cursorTarget.style.display = "none";
+              }
+            }
+          }
+
+          animateSkillBars() {
+            ScrollTrigger.create({
+              trigger: "#skills",
+              start: "top 80%",
+              onEnter: () => {
+                document.querySelectorAll(".skill-progress").forEach((bar) => {
+                  const width = bar.dataset.width;
+                  gsap.to(bar, {
+                    width: width + "%",
+                    duration: 2,
+                    ease: "power3.out",
+                  });
+                });
+              },
+            });
+          }
+
+          smoothScroll(event) {
+            event.preventDefault();
+            const targetId = event.target.getAttribute("href");
+            const targetElement = document.querySelector(targetId);
+
+            gsap.to(window, {
+              duration: 1,
+              scrollTo: {
+                y: targetElement,
+                offsetY: 80,
+              },
+              ease: "power3.inOut",
+            });
+
+            // Close mobile menu if open
+            if (
+              this.hasMobileMenuTarget &&
+              !this.mobileMenuTarget.classList.contains("hidden")
+            ) {
+              this.toggleMenu();
+            }
+          }
+
+          scrollToProjects() {
+            gsap.to(window, {
+              duration: 1,
+              scrollTo: {
+                y: "#projects",
+                offsetY: 80,
+              },
+              ease: "power3.inOut",
+            });
+          }
+
+          toggleMenu() {
+            if (this.hasMobileMenuTarget) {
+              this.mobileMenuTarget.classList.toggle("hidden");
+            }
+          }
+        }
+      );
+
+      // Additional smooth scrolling for better UX
+      gsap.registerPlugin(ScrollTrigger);
+
+      // Update cursor on hover effects
+      document.addEventListener("DOMContentLoaded", () => {
+        const interactiveElements = document.querySelectorAll(
+          "a, button, .project-card"
+        );
+        const cursor = document.querySelector(".custom-cursor");
+
+        interactiveElements.forEach((el) => {
+          el.addEventListener("mouseenter", () => {
+            if (cursor) {
+              gsap.to(cursor, {
+                scale: 1.5,
+                backgroundColor: "#667eea",
+                duration: 0.2,
+              });
+            }
+          });
+
+          el.addEventListener("mouseleave", () => {
+            if (cursor) {
+              gsap.to(cursor, {
+                scale: 1,
+                backgroundColor: "transparent",
+                duration: 0.2,
+              });
+            }
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
